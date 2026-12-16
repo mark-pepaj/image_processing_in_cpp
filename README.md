@@ -30,5 +30,6 @@
 ### Artificial Corruption with Noise
 - Gaussian additive noise
 - salt and pepper impulse noise
-- bipolar impulse noise (to be implemented)
-- random impulse noise  (to be implemented)
+- bipolar impulse noise
+- random impulse noise
+- multiplicative speckle noise
