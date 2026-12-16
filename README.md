@@ -16,6 +16,10 @@
 
 ### Noise Filtering
 - linear convolution with a kernel
+- mean filter
+- median filter
+
+### Edge Detection
 - laplacian1
 - laplacian2
 - sobel
