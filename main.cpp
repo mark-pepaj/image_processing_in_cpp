@@ -34,11 +34,11 @@ double getPSNR(const cv::Mat&, const cv::Mat&);
 cv::Mat linearConvolutionWithWindow(const cv::Mat&, const cv::Mat&);
 cv::Mat linearConvolutionWithWindow(const cv::Mat&, const cv::Mat&, int);
 
-cv::Mat meanFilter(const cv::Mat&, const int);
-cv::Mat meanFilter(const cv::Mat&, const int, int);
+cv::Mat meanFilter(const cv::Mat&, int);
+cv::Mat meanFilter(const cv::Mat&, int, int);
 
-cv::Mat medianFilter(const cv::Mat&, const int);
-cv::Mat medianFilter(const cv::Mat&, const int, int);
+cv::Mat medianFilter(const cv::Mat&, int);
+cv::Mat medianFilter(const cv::Mat&, int, int);
 
 cv::Mat rankOrderER(const cv::Mat&, int, int);
 cv::Mat rankOrderER(const cv::Mat&, int, int, int);
@@ -47,19 +47,20 @@ cv::Mat drid(const cv::Mat&, int, int, int, int);
 cv::Mat drid(const cv::Mat&, int, int, int, int, int);
 
 
-cv::Mat laplace1(const cv::Mat&, std::string);
-cv::Mat laplace2(const cv::Mat&, std::string);
-cv::Mat sobel(const cv::Mat&, std::string);
-cv::Mat prewitt(const cv::Mat&, std::string);
+cv::Mat laplace1(const cv::Mat&, bool);
+cv::Mat laplace2(const cv::Mat&, bool);
+cv::Mat sobel(const cv::Mat&, bool);
+cv::Mat prewitt(const cv::Mat&, bool);
 cv::Mat invertColors(const cv::Mat&);
 
 
 cv::Mat gaussianNoise(int, int, double, double, std::mt19937&);
 cv::Mat gaussianNoise(const cv::Mat&, double, std::mt19937&);
 
-cv::Mat saltAndPepperNoise(const cv::Mat&, double, std::mt19937&);
-cv::Mat bipolarNoise(const cv::Mat&, double, int, int, std::mt19937&);
-cv::Mat randomNoise(const cv::Mat&, double, int, int, std::mt19937&);
+cv::Mat saltAndPepperImpulseNoise(const cv::Mat&, double, std::mt19937&);
+cv::Mat bipolarImpulseNoise(const cv::Mat&, double, int, int, std::mt19937&);
+cv::Mat randomImpulseNoise(const cv::Mat&, double, int, int, std::mt19937&);
+cv::Mat speckleNoise(const cv::Mat&, double, std::mt19937&);
 
 
 int main() {
@@ -82,7 +83,7 @@ int main() {
     int er = 4;
     int iters = 2;
 
-    cv::Mat noisy_img        = saltAndPepperNoise(img, p, gen);
+    cv::Mat noisy_img        = saltAndPepperImpulseNoise(img, p, gen);
     cv::Mat medianFilter_img = medianFilter(noisy_img, window_size);
     cv::Mat rankOrderER_img  = rankOrderER(noisy_img, window_size, er);
     cv::Mat drid_img         = drid(noisy_img, r, s, window_size, er, iters);
@@ -261,9 +262,6 @@ cv::Mat medianFilter(const cv::Mat& img, int window_size, int iters) {
 }
 
 
-
-
-
 cv::Mat rankOrderER(const cv::Mat& img, int window_size, int er) {
     if ((er < 0) || (er > window_size * window_size - 1)) {
         er = window_size * window_size - 1;
@@ -307,7 +305,7 @@ cv::Mat rankOrderER(const cv::Mat& img, int window_size, int er) {
 }
 
 
-cv::Mat rankOrderER(const cv::Mat& img, int window_size, int er) {
+cv::Mat rankOrderER(const cv::Mat& img, int window_size, int er, int iters) {
     cv::Mat filtered_img = img.clone();
     for (int i = 0; i < iters; i++) {
         filtered_img = rankOrderER(filtered_img, window_size, er);
@@ -384,9 +382,9 @@ cv::Mat drid(const cv::Mat& img, int r, int s, int window_size, int er, int iter
 
 
 
-cv::Mat laplace1(const cv::Mat& img, std::string direction) {
+cv::Mat laplace1(const cv::Mat& img, bool upward) {
     cv::Mat kernel;
-    if (direction == "upward") {
+    if (upward) {
         kernel = cv::Mat_<float>({3, 3}, {0, -1,  0, -1,  4, -1, 0, -1, 0});
     } else {
         kernel = cv::Mat_<float>({3, 3}, {0,  1, 0, 1, -4, 1, 0,  1, 0});
@@ -395,9 +393,9 @@ cv::Mat laplace1(const cv::Mat& img, std::string direction) {
 }
 
 
-cv::Mat laplace2(const cv::Mat& img, std::string direction) {
+cv::Mat laplace2(const cv::Mat& img, bool upward) {
     cv::Mat kernel;
-    if (direction == "upward") {
+    if (upward) {
         kernel = cv::Mat_<float>({3, 3}, {-1, -1, -1, -1, 8, -1, -1, -1, -1});
     } else {
         kernel = cv::Mat_<float>({3, 3}, {1, 1, 1, 1, -8, 1, 1, 1, 1});
@@ -406,9 +404,9 @@ cv::Mat laplace2(const cv::Mat& img, std::string direction) {
 }
 
 
-cv::Mat sobel(const cv::Mat& img, std::string direction) {
+cv::Mat sobel(const cv::Mat& img, bool horizontal) {
     cv::Mat kernel;
-    if (direction == "horizontal") {
+    if (horizontal) {
         kernel = cv::Mat_<float>({3, 3}, {-1, -2, -1, 0, 0, 0, 1, 2, 1});
     } else {
         kernel = cv::Mat_<float>({3, 3}, {-1, 0, 1, -2, 0, 2, -1, 0, 1});
@@ -417,9 +415,9 @@ cv::Mat sobel(const cv::Mat& img, std::string direction) {
 }
 
 
-cv::Mat prewitt(const cv::Mat& img, std::string direction) {
+cv::Mat prewitt(const cv::Mat& img, bool horizontal) {
     cv::Mat kernel;
-    if (direction == "horizontal") {
+    if (horizontal) {
         kernel = cv::Mat_<float>({3, 3}, {-1, -1, -1, 0, 0, 0, 1, 1, 1});
     } else {
         kernel = cv::Mat_<float>({3, 3}, {-1, 0, 1, -1, 0, 1, -1, 0, 1});
@@ -470,6 +468,7 @@ cv::Mat gaussianNoise(int height, int width, double std, double c, std::mt19937&
     return noise;
 }
 
+
 cv::Mat gaussianNoise(const cv::Mat& img, double c, std::mt19937& gen) {
     double mean = getMean(img);
     double sigma = c * getStd(img, getVariance(img, mean));
@@ -489,12 +488,12 @@ cv::Mat gaussianNoise(const cv::Mat& img, double c, std::mt19937& gen) {
 }
 
 
-cv::Mat saltAndPepperNoise(const cv::Mat& img, double p, std::mt19937& gen) {
-    return bipolarNoise(img, p, 0, 255, gen);
+cv::Mat saltAndPepperImpulseNoise(const cv::Mat& img, double p, std::mt19937& gen) {
+    return bipolarImpulseNoise(img, p, 0, 255, gen);
 }
 
 
-cv::Mat bipolarNoise(const cv::Mat& img, double p, int n1, int n2, std::mt19937& gen) {
+cv::Mat bipolarImpulseNoise(const cv::Mat& img, double p, int n1, int n2, std::mt19937& gen) {
     std::bernoulli_distribution pixel_value(0.5);
     std::uniform_int_distribution<int> x_coordinates(0, img.rows - 1);
     std::uniform_int_distribution<int> y_coordinates(0, img.cols - 1);
@@ -514,7 +513,7 @@ cv::Mat bipolarNoise(const cv::Mat& img, double p, int n1, int n2, std::mt19937&
 }
 
 
-cv::Mat randomNoise(const cv::Mat& img, double p, int n_min, int n_max, std::mt19937& gen) {
+cv::Mat randomImpulseNoise(const cv::Mat& img, double p, int n_min, int n_max, std::mt19937& gen) {
     std::uniform_int_distribution<int> pixel_values(n_min, n_max);
     std::uniform_int_distribution<int> x_coordinates(0, img.rows - 1);
     std::uniform_int_distribution<int> y_coordinates(0, img.cols - 1);
@@ -536,3 +535,16 @@ cv::Mat randomNoise(const cv::Mat& img, double p, int n_min, int n_max, std::mt1
 }
 
 
+cv::Mat speckleNoise(const cv::Mat& img, double c, std::mt19937& gen) {
+    double half_width = c * std::sqrt(3);
+    std::uniform_real_distribution<float> distr(1 - half_width, 1 + half_width);
+    
+    cv::Mat noisy_img = img.clone();
+
+    for (int i = 0; i < img.rows; i++) {
+        for (int j = 0; j < img.cols; j++) {
+            noisy_img.at<uint8_t>(i, j) = noisy_img.at<uint8_t>(i, j) * distr(gen);
+        }
+    }
+    return noisy_img;
+}
