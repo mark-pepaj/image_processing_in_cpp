@@ -33,7 +33,17 @@ double getPSNR(const cv::Mat&, const cv::Mat&);
 
 cv::Mat linearConvolutionWithWindow(const cv::Mat&, const cv::Mat&);
 cv::Mat meanFilter(const cv::Mat&, const int);
+
 cv::Mat medianFilter(const cv::Mat&, const int);
+cv::Mat medianFilter(const cv::Mat&, const int, int);
+
+cv::Mat rankOrderER(const cv::Mat&, int, int);
+cv::Mat rankOrderER(const cv::Mat&, int, int, int);
+
+cv::Mat drid(const cv::Mat&, int, int, int, int);
+cv::Mat drid(const cv::Mat&, int, int, int, int, int);
+
+
 cv::Mat laplace1(const cv::Mat&, std::string);
 cv::Mat laplace2(const cv::Mat&, std::string);
 cv::Mat sobel(const cv::Mat&, std::string);
@@ -62,15 +72,28 @@ int main() {
     std::mt19937 gen(42);
     //std::mt19937 gen(std::random_device{}());
 
-    cv::Mat noisy_img    = saltAndPepperNoise(img, 0.01, gen);
-    cv::Mat filtered_img = medianFilter(noisy_img, 3);
+    double p = 0.01;
+    int window_size = 3;
+    int r = 2;
+    int s = 10;
+    int er = 4;
+    int iters = 2;
+
+    cv::Mat noisy_img        = saltAndPepperNoise(img, p, gen);
+    cv::Mat medianFilter_img = medianFilter(noisy_img, window_size);
+    cv::Mat rankOrderER_img  = rankOrderER(noisy_img, window_size, er);
+    cv::Mat drid_img         = drid(noisy_img, r, s, window_size, er, iters);
 
     cv::imwrite("results/salt_and_pepper.png", noisy_img);
-    cv::imwrite("results/median_filtered.png", filtered_img);
+    cv::imwrite("results/medianFilter_img.png", medianFilter_img);
+    cv::imwrite("results/rankOrderER_img.png", rankOrderER_img);
+    cv::imwrite("results/drid_img.png", drid_img);
 
     std::cout << "Results from median filtering:\n"
-              << "Noisy:    " << getPSNR(img, noisy_img)    << " dB\n"
-              << "Filtered: " << getPSNR(img, filtered_img) << " dB\n";
+              << "Noisy:         " << getPSNR(img, noisy_img)        << " dB\n"
+              << "Median Filter: " << getPSNR(img, medianFilter_img) << " dB\n"
+              << "Rank Order ER: " << getPSNR(img, rankOrderER_img)  << " dB\n"
+              << "DRID:          " << getPSNR(img, drid_img)         << " dB\n";
   
 
     return 0;
@@ -141,6 +164,10 @@ double getPSNR(const cv::Mat& img1, const cv::Mat& img2) {
     return getPSNR(img1, img2, getRMSE(img1, img2));
 }
 
+//double getBSNR(const cv::Mat& img1, const cv::Mat& img2) {
+//
+//}
+
 
 cv::Mat linearConvolutionWithWindow(const cv::Mat& img, const cv::Mat& kernel) {
     int rj = kernel.rows / 2;
@@ -172,6 +199,10 @@ cv::Mat meanFilter(const cv::Mat& img, int window_size) {
 }
 
 
+//cv::Mat gaussianFilter(const cv::Mat& img, int window_size) {
+//
+//}
+
 cv::Mat medianFilter(const cv::Mat& img, int window_size) {
 
     cv::Mat filtered_img = img.clone();
@@ -201,47 +232,136 @@ cv::Mat medianFilter(const cv::Mat& img, int window_size) {
 }
 
 
-cv::Mat rankOrderER(cv::Mat& img, int window_size, int er) {
-    if ((er < 0) || (er > int((window_size * window_size) / 2))) {
-        er = int((window_size * window_size) / 2);
+cv::Mat medianFilter(const cv::Mat& img, int window_size, int iters) {
+    cv::Mat filtered_img = img.clone();
+    for (int i = 0; i < iters; i++) {
+        filtered_img = medianFilter(filtered_img, window_size);
+    }
+    return filtered_img;
+}
+
+
+
+
+
+cv::Mat rankOrderER(const cv::Mat& img, int window_size, int er) {
+    if ((er < 0) || (er > window_size * window_size - 1)) {
+        er = window_size * window_size - 1;
     }
 
     cv::Mat filtered_img = img.clone();
 
-    int r = window_size / 2;
+    int p = window_size / 2;
     cv::Mat padded;
-    cv::copyMakeBorder(img, padded, r, r, r, r, cv::BORDER_REFLECT_101);
+    cv::copyMakeBorder(img, padded, p, p, p, p, cv::BORDER_REFLECT_101);
 
-    std::vector<uint8_t> variational_series;
+    std::vector<std::pair<uint8_t, int>> variational_series;
+    std::vector<uint8_t> er_interval;
     variational_series.reserve(window_size * window_size);
+        
+    int center_index = (window_size * window_size) / 2;
 
     for (int i = 0; i < img.rows; i++) {
         for (int j = 0; j < img.cols; j++) {
             variational_series.clear();
+            er_interval.clear();
+
             for (int wi = 0; wi < window_size; wi++) {
                 for (int wj = 0; wj < window_size; wj++) {
-                    variational_series.push_back(padded.at<uint8_t>(i + wi, j + wj));
+                    variational_series.push_back({padded.at<uint8_t>(i + wi, j + wj), wi * window_size + wj});
                 }
             }
             std::sort(variational_series.begin(), variational_series.end());
+            int center_rank = 0;
+            while (variational_series[center_rank].second != center_index) { center_rank++; }
+            
+            for (int r = 0; r < variational_series.size(); r++) {
+                if (std::abs(center_rank - r) <= er) {
+                    er_interval.push_back(variational_series[r].first);
+                }
+            }
+            filtered_img.at<uint8_t>(i, j) = er_interval[er_interval.size() / 2];
+        }
+    }
+    return filtered_img;
+}
+
+
+cv::Mat rankOrderER(const cv::Mat& img, int window_size, int er) {
+    cv::Mat filtered_img = img.clone();
+    for (int i = 0; i < iters; i++) {
+        filtered_img = rankOrderER(filtered_img, window_size, er);
+    }
+    return filtered_img;
+}
+
+
+cv::Mat drid(const cv::Mat& img, int r, int s, int window_size, int er) {
+    if ((er < 0) || (er > window_size * window_size - 1)) {
+        er = window_size * window_size - 1;
+    }
+    
+    cv::Mat filtered_img = img.clone();
+
+    int p = window_size / 2;
+    cv::Mat padded;
+    cv::copyMakeBorder(img, padded, p, p, p, p, cv::BORDER_REFLECT_101);
+
+    std::vector<std::pair<uint8_t, int>> variational_series;
+    std::vector<uint8_t> er_interval;
+    variational_series.reserve(window_size * window_size);
+        
+    int center_index = (window_size * window_size) / 2;
+    int difference;
+
+    for (int i = 0; i < img.rows; i++) {
+        for (int j = 0; j < img.cols; j++) {
+            variational_series.clear();
+            er_interval.clear();
+            
+            for (int wi = 0; wi < window_size; wi++) {
+                for (int wj = 0; wj < window_size; wj++) {
+                    variational_series.push_back({padded.at<uint8_t>(i + wi, j + wj), wi * window_size + wj});
+                }
+            }
+            std::sort(variational_series.begin(), variational_series.end());
+            int center_rank = 0;
+            while (variational_series[center_rank].second != center_index) { center_rank++; }
+            
+            if ((center_rank >= 0) && (center_rank < r)) {
+                difference = std::abs(variational_series[center_rank].first - variational_series[center_rank + 1].first);
+            }
+            else if ((center_rank >= variational_series.size() - r) && (center_rank < variational_series.size())) {
+                difference = std::abs(variational_series[center_rank].first - variational_series[center_rank - 1].first);
+            }
+            else { continue; }
+
+            if (difference >= s) {
+                for (int rank = 0; rank < variational_series.size(); rank++) {
+                    if (std::abs(center_rank - rank) <= er) {
+                        er_interval.push_back(variational_series[rank].first);
+                    }
+                }
+                filtered_img.at<uint8_t>(i, j) = er_interval[er_interval.size() / 2];
+            }
+            
 
         }
     }
     return filtered_img;
 }
-//            for i in range(self.height):
-//                for j in range(self.width):
-//                    window = img[i : window_size + i, j : window_size + j, k]
-//                    variational_series, indices = self.get_variational_series(window)
-//                    center_pixel_rank = np.where(indices == (window_size**2)//2)[0][0]
-//
-//                    ranks = np.arange(variational_series.shape[0])
-//                    ER_interval = variational_series[np.abs(center_pixel_rank - ranks) <= ER]
-//                    filtered_img[i, j, k] = self.window_median(ER_interval)
-//
-//        filtered_img = Img(img=np.clip(np.round(filtered_img), 0, 255), mode=self.mode, dtype=self.dtype)
-//        filtered_img.uv = None if self.uv is None else self.uv.copy()
-//        return filtered_img
+
+cv::Mat drid(const cv::Mat& img, int r, int s, int window_size, int er, int iters) {
+    cv::Mat filtered_img = img.clone();
+    for (int i = 0; i < iters; i++) {
+        filtered_img = drid(filtered_img, r, s, window_size, er);
+    }
+
+    return filtered_img;
+}
+
+
+
 
 
 cv::Mat laplace1(const cv::Mat& img, std::string direction) {
