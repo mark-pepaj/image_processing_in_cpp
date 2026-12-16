@@ -32,7 +32,10 @@ double getPSNR(const cv::Mat&, const cv::Mat&);
 
 
 cv::Mat linearConvolutionWithWindow(const cv::Mat&, const cv::Mat&);
+cv::Mat linearConvolutionWithWindow(const cv::Mat&, const cv::Mat&, int);
+
 cv::Mat meanFilter(const cv::Mat&, const int);
+cv::Mat meanFilter(const cv::Mat&, const int, int);
 
 cv::Mat medianFilter(const cv::Mat&, const int);
 cv::Mat medianFilter(const cv::Mat&, const int, int);
@@ -193,9 +196,26 @@ cv::Mat linearConvolutionWithWindow(const cv::Mat& img, const cv::Mat& kernel) {
 }
 
 
+cv::Mat linearConvolutionWithWindow(const cv::Mat& img, const cv::Mat& kernel, int iters) {
+    cv::Mat filtered_img = img.clone();
+    for (int i = 0; i < iters; i++) {
+        filtered_img = linearConvolutionWithWindow(filtered_img, kernel);
+    }
+    return filtered_img;
+}
+
+
 cv::Mat meanFilter(const cv::Mat& img, int window_size) {
     cv::Mat kernel = cv::Mat::ones(window_size, window_size, CV_32F) / (window_size * window_size);
     return linearConvolutionWithWindow(img, kernel);
+}
+
+cv::Mat meanFilter(const cv::Mat& img, int window_size, int iters) {
+    cv::Mat filtered_img = img.clone();
+    for (int i = 0; i < iters; i++) {
+        filtered_img = meanFilter(filtered_img, window_size);
+    }
+    return filtered_img;
 }
 
 
