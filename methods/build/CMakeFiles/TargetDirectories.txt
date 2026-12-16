@@ -1,3 +1,0 @@
-/home/markp/Languages/cpp/image_processing_in_cpp/methods/build/CMakeFiles/methods.dir
-/home/markp/Languages/cpp/image_processing_in_cpp/methods/build/CMakeFiles/edit_cache.dir
-/home/markp/Languages/cpp/image_processing_in_cpp/methods/build/CMakeFiles/rebuild_cache.dir
