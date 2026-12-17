@@ -72,39 +72,85 @@ include CMakeFiles/image_processing_in_cpp.dir/flags.make
 CMakeFiles/image_processing_in_cpp.dir/codegen:
 .PHONY : CMakeFiles/image_processing_in_cpp.dir/codegen
 
-CMakeFiles/image_processing_in_cpp.dir/main.cpp.o: CMakeFiles/image_processing_in_cpp.dir/flags.make
-CMakeFiles/image_processing_in_cpp.dir/main.cpp.o: /home/markp/Languages/cpp/image_processing_in_cpp/main.cpp
-CMakeFiles/image_processing_in_cpp.dir/main.cpp.o: CMakeFiles/image_processing_in_cpp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/markp/Languages/cpp/image_processing_in_cpp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/image_processing_in_cpp.dir/main.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/image_processing_in_cpp.dir/main.cpp.o -MF CMakeFiles/image_processing_in_cpp.dir/main.cpp.o.d -o CMakeFiles/image_processing_in_cpp.dir/main.cpp.o -c /home/markp/Languages/cpp/image_processing_in_cpp/main.cpp
+CMakeFiles/image_processing_in_cpp.dir/src/main.cpp.o: CMakeFiles/image_processing_in_cpp.dir/flags.make
+CMakeFiles/image_processing_in_cpp.dir/src/main.cpp.o: /home/markp/Languages/cpp/image_processing_in_cpp/src/main.cpp
+CMakeFiles/image_processing_in_cpp.dir/src/main.cpp.o: CMakeFiles/image_processing_in_cpp.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/markp/Languages/cpp/image_processing_in_cpp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/image_processing_in_cpp.dir/src/main.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/image_processing_in_cpp.dir/src/main.cpp.o -MF CMakeFiles/image_processing_in_cpp.dir/src/main.cpp.o.d -o CMakeFiles/image_processing_in_cpp.dir/src/main.cpp.o -c /home/markp/Languages/cpp/image_processing_in_cpp/src/main.cpp
 
-CMakeFiles/image_processing_in_cpp.dir/main.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/image_processing_in_cpp.dir/main.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/markp/Languages/cpp/image_processing_in_cpp/main.cpp > CMakeFiles/image_processing_in_cpp.dir/main.cpp.i
+CMakeFiles/image_processing_in_cpp.dir/src/main.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/image_processing_in_cpp.dir/src/main.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/markp/Languages/cpp/image_processing_in_cpp/src/main.cpp > CMakeFiles/image_processing_in_cpp.dir/src/main.cpp.i
 
-CMakeFiles/image_processing_in_cpp.dir/main.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/image_processing_in_cpp.dir/main.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/markp/Languages/cpp/image_processing_in_cpp/main.cpp -o CMakeFiles/image_processing_in_cpp.dir/main.cpp.s
+CMakeFiles/image_processing_in_cpp.dir/src/main.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/image_processing_in_cpp.dir/src/main.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/markp/Languages/cpp/image_processing_in_cpp/src/main.cpp -o CMakeFiles/image_processing_in_cpp.dir/src/main.cpp.s
+
+CMakeFiles/image_processing_in_cpp.dir/src/statistics.cpp.o: CMakeFiles/image_processing_in_cpp.dir/flags.make
+CMakeFiles/image_processing_in_cpp.dir/src/statistics.cpp.o: /home/markp/Languages/cpp/image_processing_in_cpp/src/statistics.cpp
+CMakeFiles/image_processing_in_cpp.dir/src/statistics.cpp.o: CMakeFiles/image_processing_in_cpp.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/markp/Languages/cpp/image_processing_in_cpp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/image_processing_in_cpp.dir/src/statistics.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/image_processing_in_cpp.dir/src/statistics.cpp.o -MF CMakeFiles/image_processing_in_cpp.dir/src/statistics.cpp.o.d -o CMakeFiles/image_processing_in_cpp.dir/src/statistics.cpp.o -c /home/markp/Languages/cpp/image_processing_in_cpp/src/statistics.cpp
+
+CMakeFiles/image_processing_in_cpp.dir/src/statistics.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/image_processing_in_cpp.dir/src/statistics.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/markp/Languages/cpp/image_processing_in_cpp/src/statistics.cpp > CMakeFiles/image_processing_in_cpp.dir/src/statistics.cpp.i
+
+CMakeFiles/image_processing_in_cpp.dir/src/statistics.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/image_processing_in_cpp.dir/src/statistics.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/markp/Languages/cpp/image_processing_in_cpp/src/statistics.cpp -o CMakeFiles/image_processing_in_cpp.dir/src/statistics.cpp.s
+
+CMakeFiles/image_processing_in_cpp.dir/src/filters.cpp.o: CMakeFiles/image_processing_in_cpp.dir/flags.make
+CMakeFiles/image_processing_in_cpp.dir/src/filters.cpp.o: /home/markp/Languages/cpp/image_processing_in_cpp/src/filters.cpp
+CMakeFiles/image_processing_in_cpp.dir/src/filters.cpp.o: CMakeFiles/image_processing_in_cpp.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/markp/Languages/cpp/image_processing_in_cpp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/image_processing_in_cpp.dir/src/filters.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/image_processing_in_cpp.dir/src/filters.cpp.o -MF CMakeFiles/image_processing_in_cpp.dir/src/filters.cpp.o.d -o CMakeFiles/image_processing_in_cpp.dir/src/filters.cpp.o -c /home/markp/Languages/cpp/image_processing_in_cpp/src/filters.cpp
+
+CMakeFiles/image_processing_in_cpp.dir/src/filters.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/image_processing_in_cpp.dir/src/filters.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/markp/Languages/cpp/image_processing_in_cpp/src/filters.cpp > CMakeFiles/image_processing_in_cpp.dir/src/filters.cpp.i
+
+CMakeFiles/image_processing_in_cpp.dir/src/filters.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/image_processing_in_cpp.dir/src/filters.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/markp/Languages/cpp/image_processing_in_cpp/src/filters.cpp -o CMakeFiles/image_processing_in_cpp.dir/src/filters.cpp.s
+
+CMakeFiles/image_processing_in_cpp.dir/src/noise.cpp.o: CMakeFiles/image_processing_in_cpp.dir/flags.make
+CMakeFiles/image_processing_in_cpp.dir/src/noise.cpp.o: /home/markp/Languages/cpp/image_processing_in_cpp/src/noise.cpp
+CMakeFiles/image_processing_in_cpp.dir/src/noise.cpp.o: CMakeFiles/image_processing_in_cpp.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/markp/Languages/cpp/image_processing_in_cpp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/image_processing_in_cpp.dir/src/noise.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/image_processing_in_cpp.dir/src/noise.cpp.o -MF CMakeFiles/image_processing_in_cpp.dir/src/noise.cpp.o.d -o CMakeFiles/image_processing_in_cpp.dir/src/noise.cpp.o -c /home/markp/Languages/cpp/image_processing_in_cpp/src/noise.cpp
+
+CMakeFiles/image_processing_in_cpp.dir/src/noise.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/image_processing_in_cpp.dir/src/noise.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/markp/Languages/cpp/image_processing_in_cpp/src/noise.cpp > CMakeFiles/image_processing_in_cpp.dir/src/noise.cpp.i
+
+CMakeFiles/image_processing_in_cpp.dir/src/noise.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/image_processing_in_cpp.dir/src/noise.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/markp/Languages/cpp/image_processing_in_cpp/src/noise.cpp -o CMakeFiles/image_processing_in_cpp.dir/src/noise.cpp.s
 
 # Object files for target image_processing_in_cpp
 image_processing_in_cpp_OBJECTS = \
-"CMakeFiles/image_processing_in_cpp.dir/main.cpp.o"
+"CMakeFiles/image_processing_in_cpp.dir/src/main.cpp.o" \
+"CMakeFiles/image_processing_in_cpp.dir/src/statistics.cpp.o" \
+"CMakeFiles/image_processing_in_cpp.dir/src/filters.cpp.o" \
+"CMakeFiles/image_processing_in_cpp.dir/src/noise.cpp.o"
 
 # External object files for target image_processing_in_cpp
 image_processing_in_cpp_EXTERNAL_OBJECTS =
 
-image_processing_in_cpp: CMakeFiles/image_processing_in_cpp.dir/main.cpp.o
+image_processing_in_cpp: CMakeFiles/image_processing_in_cpp.dir/src/main.cpp.o
+image_processing_in_cpp: CMakeFiles/image_processing_in_cpp.dir/src/statistics.cpp.o
+image_processing_in_cpp: CMakeFiles/image_processing_in_cpp.dir/src/filters.cpp.o
+image_processing_in_cpp: CMakeFiles/image_processing_in_cpp.dir/src/noise.cpp.o
 image_processing_in_cpp: CMakeFiles/image_processing_in_cpp.dir/build.make
 image_processing_in_cpp: CMakeFiles/image_processing_in_cpp.dir/compiler_depend.ts
-image_processing_in_cpp: /usr/lib/libopencv_highgui.so.5.1.0
-image_processing_in_cpp: /usr/lib/libopencv_videoio.so.5.1.0
 image_processing_in_cpp: /usr/lib/libopencv_imgcodecs.so.5.1.0
 image_processing_in_cpp: /usr/lib/libopencv_imgproc.so.5.1.0
 image_processing_in_cpp: /usr/lib/libopencv_geometry.so.5.1.0
 image_processing_in_cpp: /usr/lib/libopencv_flann.so.5.1.0
 image_processing_in_cpp: /usr/lib/libopencv_core.so.5.1.0
 image_processing_in_cpp: CMakeFiles/image_processing_in_cpp.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/markp/Languages/cpp/image_processing_in_cpp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable image_processing_in_cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/markp/Languages/cpp/image_processing_in_cpp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking CXX executable image_processing_in_cpp"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/image_processing_in_cpp.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

@@ -139,23 +139,9 @@ CMakeFiles/image_processing_in_cpp.dir/main.cpp.o: \
  /usr/include/c++/16/bits/basic_ios.tcc \
  /usr/include/c++/16/bits/ostream_print.h \
  /usr/include/c++/16/bits/ostream.tcc /usr/include/c++/16/istream \
- /usr/include/c++/16/bits/istream.tcc /usr/include/c++/16/vector \
- /usr/include/c++/16/bits/stl_uninitialized.h \
- /usr/include/c++/16/bits/stl_vector.h \
- /usr/include/c++/16/bits/stl_bvector.h \
- /usr/include/c++/16/bits/vector.tcc /usr/include/c++/16/algorithm \
- /usr/include/c++/16/bits/stl_algo.h \
- /usr/include/c++/16/bits/algorithmfwd.h \
- /usr/include/c++/16/bits/stl_heap.h \
- /usr/include/c++/16/bits/uniform_int_dist.h \
- /usr/include/c++/16/bits/stl_tempbuf.h \
- /usr/include/c++/16/pstl/glue_algorithm_defs.h \
- /usr/include/c++/16/pstl/execution_defs.h /usr/include/c++/16/cstdint \
- /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h \
- /usr/include/stdint.h /usr/include/bits/stdint-uintn.h \
- /usr/include/bits/stdint-least.h /usr/include/c++/16/cmath \
- /usr/include/math.h /usr/include/bits/math-vector.h \
- /usr/include/bits/libm-simd-decl-stubs.h \
+ /usr/include/c++/16/bits/istream.tcc /usr/include/c++/16/random \
+ /usr/include/c++/16/cmath /usr/include/math.h \
+ /usr/include/bits/math-vector.h /usr/include/bits/libm-simd-decl-stubs.h \
  /usr/include/bits/flt-eval-method.h /usr/include/bits/fp-logb.h \
  /usr/include/bits/fp-fast.h /usr/include/bits/mathcalls-macros.h \
  /usr/include/bits/mathcalls-helper-functions.h \
@@ -172,15 +158,21 @@ CMakeFiles/image_processing_in_cpp.dir/main.cpp.o: \
  /usr/include/c++/16/tr1/modified_bessel_func.tcc \
  /usr/include/c++/16/tr1/poly_hermite.tcc \
  /usr/include/c++/16/tr1/poly_laguerre.tcc \
- /usr/include/c++/16/tr1/riemann_zeta.tcc /usr/include/c++/16/utility \
- /usr/include/c++/16/bits/stl_relops.h /usr/include/c++/16/random \
- /usr/include/c++/16/bits/random.h \
+ /usr/include/c++/16/tr1/riemann_zeta.tcc /usr/include/c++/16/cstdint \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h \
+ /usr/include/stdint.h /usr/include/bits/stdint-uintn.h \
+ /usr/include/bits/stdint-least.h /usr/include/c++/16/bits/random.h \
+ /usr/include/c++/16/vector /usr/include/c++/16/bits/stl_uninitialized.h \
+ /usr/include/c++/16/bits/stl_vector.h \
+ /usr/include/c++/16/bits/stl_bvector.h \
+ /usr/include/c++/16/bits/vector.tcc \
+ /usr/include/c++/16/bits/uniform_int_dist.h \
  /usr/include/c++/16/x86_64-pc-linux-gnu/bits/opt_random.h \
  /usr/include/c++/16/bits/random.tcc /usr/include/c++/16/numeric \
  /usr/include/c++/16/bits/stl_numeric.h \
  /usr/include/c++/16/pstl/glue_numeric_defs.h \
- /usr/include/opencv5/opencv2/opencv.hpp \
- /usr/include/opencv5/opencv2/opencv_modules.hpp \
+ /usr/include/c++/16/pstl/execution_defs.h \
+ /usr/include/opencv5/opencv2/imgcodecs.hpp \
  /usr/include/opencv5/opencv2/core.hpp \
  /usr/include/opencv5/opencv2/core/cvdef.h \
  /usr/include/opencv5/opencv2/core/version.hpp \
@@ -191,14 +183,22 @@ CMakeFiles/image_processing_in_cpp.dir/main.cpp.o: \
  /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/mmintrin.h \
  /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/mm_malloc.h \
  /usr/include/c++/16/stdlib.h /usr/include/opencv5/opencv2/core/base.hpp \
+ /usr/include/opencv5/opencv2/opencv_modules.hpp \
  /usr/include/c++/16/climits \
  /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/limits.h \
  /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/syslimits.h \
  /usr/include/limits.h /usr/include/bits/posix1_lim.h \
  /usr/include/bits/local_lim.h /usr/include/linux/limits.h \
  /usr/include/bits/posix2_lim.h /usr/include/bits/xopen_lim.h \
- /usr/include/bits/uio_lim.h /usr/include/opencv5/opencv2/core/cvstd.hpp \
- /usr/include/c++/16/cstring /usr/include/string.h /usr/include/strings.h \
+ /usr/include/bits/uio_lim.h /usr/include/c++/16/algorithm \
+ /usr/include/c++/16/bits/stl_algo.h \
+ /usr/include/c++/16/bits/algorithmfwd.h \
+ /usr/include/c++/16/bits/stl_heap.h \
+ /usr/include/c++/16/bits/stl_tempbuf.h \
+ /usr/include/c++/16/pstl/glue_algorithm_defs.h \
+ /usr/include/opencv5/opencv2/core/cvstd.hpp /usr/include/c++/16/cstring \
+ /usr/include/string.h /usr/include/strings.h /usr/include/c++/16/utility \
+ /usr/include/c++/16/bits/stl_relops.h \
  /usr/include/opencv5/opencv2/core/cvstd_wrapper.hpp \
  /usr/include/c++/16/memory \
  /usr/include/c++/16/bits/stl_raw_storage_iter.h \
@@ -248,110 +248,9 @@ CMakeFiles/image_processing_in_cpp.dir/main.cpp.o: \
  /usr/include/c++/16/bits/std_mutex.h \
  /usr/include/c++/16/bits/unique_lock.h \
  /usr/include/opencv5/opencv2/core/optim.hpp \
- /usr/include/opencv5/opencv2/calib.hpp \
- /usr/include/opencv5/opencv2/core/affine.hpp \
- /usr/include/opencv5/opencv2/features.hpp \
- /usr/include/opencv5/opencv2/flann/miniflann.hpp \
- /usr/include/opencv5/opencv2/flann/defines.h \
- /usr/include/opencv5/opencv2/flann/config.h \
- /usr/include/opencv5/opencv2/dnn.hpp \
- /usr/include/opencv5/opencv2/dnn/dnn.hpp \
- /usr/include/opencv5/opencv2/core/async.hpp /usr/include/c++/16/chrono \
- /usr/include/opencv5/opencv2/imgproc.hpp \
- /usr/include/opencv5/opencv2/dnn/version.hpp \
- /usr/include/opencv5/opencv2/dnn/dict.hpp /usr/include/c++/16/map \
- /usr/include/c++/16/bits/stl_tree.h /usr/include/c++/16/bits/stl_map.h \
- /usr/include/c++/16/bits/stl_multimap.h \
- /usr/include/opencv5/opencv2/dnn/layer.hpp \
- /usr/include/opencv5/opencv2/dnn/dnn.inl.hpp \
- /usr/include/opencv5/opencv2/dnn/utils/inference_engine.hpp \
- /usr/include/opencv5/opencv2/dnn/dnn.hpp \
- /usr/include/opencv5/opencv2/flann.hpp \
- /usr/include/opencv5/opencv2/flann/flann_base.hpp \
- /usr/include/opencv5/opencv2/flann/general.h \
- /usr/include/opencv5/opencv2/flann/matrix.h \
- /usr/include/opencv5/opencv2/flann/params.h \
- /usr/include/opencv5/opencv2/flann/any.h \
- /usr/include/opencv5/opencv2/flann/defines.h \
- /usr/include/opencv5/opencv2/flann/saving.h \
- /usr/include/opencv5/opencv2/flann/nn_index.h \
- /usr/include/opencv5/opencv2/flann/result_set.h /usr/include/c++/16/set \
- /usr/include/c++/16/bits/stl_set.h \
- /usr/include/c++/16/bits/stl_multiset.h \
- /usr/include/opencv5/opencv2/flann/all_indices.h \
- /usr/include/opencv5/opencv2/flann/kdtree_index.h \
- /usr/include/opencv5/opencv2/flann/dynamic_bitset.h \
- /usr/include/opencv5/opencv2/flann/dist.h \
- /usr/include/opencv5/opencv2/flann/heap.h \
- /usr/include/opencv5/opencv2/flann/allocator.h \
- /usr/include/opencv5/opencv2/flann/random.h \
- /usr/include/opencv5/opencv2/flann/kdtree_single_index.h \
- /usr/include/opencv5/opencv2/flann/kmeans_index.h \
- /usr/include/opencv5/opencv2/flann/logger.h \
- /usr/include/opencv5/opencv2/flann/composite_index.h \
- /usr/include/opencv5/opencv2/flann/linear_index.h \
- /usr/include/opencv5/opencv2/flann/hierarchical_clustering_index.h \
- /usr/include/opencv5/opencv2/flann/lsh_index.h \
- /usr/include/opencv5/opencv2/flann/lsh_table.h \
- /usr/include/c++/16/iomanip /usr/include/c++/16/locale \
- /usr/include/c++/16/bits/locale_facets_nonio.h \
- /usr/include/c++/16/x86_64-pc-linux-gnu/bits/time_members.h \
- /usr/include/c++/16/x86_64-pc-linux-gnu/bits/messages_members.h \
- /usr/include/libintl.h /usr/include/c++/16/bits/codecvt.h \
- /usr/include/c++/16/bits/locale_facets_nonio.tcc \
- /usr/include/c++/16/bits/locale_conv.h \
- /usr/include/c++/16/bits/quoted_string.h \
- /usr/include/opencv5/opencv2/flann/autotuned_index.h \
- /usr/include/opencv5/opencv2/flann/ground_truth.h \
- /usr/include/opencv5/opencv2/flann/index_testing.h \
- /usr/include/opencv5/opencv2/flann/timer.h \
- /usr/include/opencv5/opencv2/flann/sampling.h \
- /usr/include/opencv5/opencv2/geometry.hpp \
- /usr/include/opencv5/opencv2/geometry/2d.hpp \
- /usr/include/opencv5/opencv2/geometry/3d.hpp \
- /usr/include/opencv5/opencv2/geometry/segment.hpp \
- /usr/include/opencv5/opencv2/highgui.hpp \
- /usr/include/opencv5/opencv2/imgcodecs.hpp \
- /usr/include/opencv5/opencv2/videoio.hpp \
- /usr/include/opencv5/opencv2/objdetect.hpp \
- /usr/include/opencv5/opencv2/objdetect/aruco_detector.hpp \
- /usr/include/opencv5/opencv2/objdetect/aruco_dictionary.hpp \
- /usr/include/opencv5/opencv2/objdetect/aruco_board.hpp \
- /usr/include/opencv5/opencv2/objdetect/graphical_code_detector.hpp \
- /usr/include/opencv5/opencv2/objdetect/mcc_checker_detector.hpp \
- /usr/include/opencv5/opencv2/objdetect/face.hpp \
- /usr/include/opencv5/opencv2/objdetect/charuco_detector.hpp \
- /usr/include/opencv5/opencv2/objdetect/barcode.hpp \
- /usr/include/opencv5/opencv2/photo.hpp \
- /usr/include/opencv5/opencv2/photo/ccm.hpp \
- /usr/include/opencv5/opencv2/photo/segmentation.hpp \
- /usr/include/opencv5/opencv2/stereo.hpp \
- /usr/include/opencv5/opencv2/stitching.hpp \
- /usr/include/opencv5/opencv2/stitching/warpers.hpp \
- /usr/include/opencv5/opencv2/stitching/detail/warpers.hpp \
- /usr/include/opencv5/opencv2/core/cuda.hpp \
- /usr/include/opencv5/opencv2/core/cuda_types.hpp \
- /usr/include/opencv5/opencv2/core/cuda.inl.hpp \
- /usr/include/opencv5/opencv2/stitching/detail/warpers_inl.hpp \
- /usr/include/opencv5/opencv2/stitching/detail/warpers.hpp \
- /usr/include/opencv5/opencv2/stitching/detail/matchers.hpp \
- /usr/include/opencv5/opencv2/stitching/detail/motion_estimators.hpp \
- /usr/include/opencv5/opencv2/stitching/detail/matchers.hpp \
- /usr/include/opencv5/opencv2/stitching/detail/util.hpp \
- /usr/include/c++/16/list /usr/include/c++/16/bits/stl_list.h \
- /usr/include/c++/16/bits/list.tcc \
- /usr/include/opencv5/opencv2/stitching/detail/util_inl.hpp \
- /usr/include/c++/16/queue /usr/include/c++/16/deque \
- /usr/include/c++/16/bits/stl_deque.h /usr/include/c++/16/bits/deque.tcc \
- /usr/include/c++/16/bits/stl_queue.h \
- /usr/include/opencv5/opencv2/stitching/detail/camera.hpp \
- /usr/include/opencv5/opencv2/stitching/detail/exposure_compensate.hpp \
- /usr/include/opencv5/opencv2/stitching/detail/seam_finders.hpp \
- /usr/include/opencv5/opencv2/stitching/detail/blenders.hpp \
- /usr/include/opencv5/opencv2/stitching/detail/camera.hpp \
- /usr/include/opencv5/opencv2/video.hpp \
- /usr/include/opencv5/opencv2/video/tracking.hpp \
- /usr/include/opencv5/opencv2/video/background_segm.hpp \
  /usr/include/opencv5/opencv2/core/utils/logger.hpp \
  /usr/include/opencv5/opencv2/core/utils/logger.defines.hpp \
- /usr/include/opencv5/opencv2/core/utils/logtag.hpp
+ /usr/include/opencv5/opencv2/core/utils/logtag.hpp \
+ /home/markp/Languages/cpp/image_processing_in_cpp/statistics.hpp \
+ /home/markp/Languages/cpp/image_processing_in_cpp/filters.hpp \
+ /home/markp/Languages/cpp/image_processing_in_cpp/noise.hpp

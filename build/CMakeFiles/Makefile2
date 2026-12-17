@@ -85,12 +85,12 @@ clean: CMakeFiles/image_processing_in_cpp.dir/clean
 CMakeFiles/image_processing_in_cpp.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/image_processing_in_cpp.dir/build.make CMakeFiles/image_processing_in_cpp.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/image_processing_in_cpp.dir/build.make CMakeFiles/image_processing_in_cpp.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/markp/Languages/cpp/image_processing_in_cpp/build/CMakeFiles --progress-num=1,2 "Built target image_processing_in_cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/markp/Languages/cpp/image_processing_in_cpp/build/CMakeFiles --progress-num=1,2,3,4,5 "Built target image_processing_in_cpp"
 .PHONY : CMakeFiles/image_processing_in_cpp.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/image_processing_in_cpp.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/markp/Languages/cpp/image_processing_in_cpp/build/CMakeFiles 2
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/markp/Languages/cpp/image_processing_in_cpp/build/CMakeFiles 5
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/image_processing_in_cpp.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/markp/Languages/cpp/image_processing_in_cpp/build/CMakeFiles 0
 .PHONY : CMakeFiles/image_processing_in_cpp.dir/rule
@@ -102,7 +102,7 @@ image_processing_in_cpp: CMakeFiles/image_processing_in_cpp.dir/rule
 # codegen rule for target.
 CMakeFiles/image_processing_in_cpp.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/image_processing_in_cpp.dir/build.make CMakeFiles/image_processing_in_cpp.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/markp/Languages/cpp/image_processing_in_cpp/build/CMakeFiles --progress-num=1,2 "Finished codegen for target image_processing_in_cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/markp/Languages/cpp/image_processing_in_cpp/build/CMakeFiles --progress-num=1,2,3,4,5 "Finished codegen for target image_processing_in_cpp"
 .PHONY : CMakeFiles/image_processing_in_cpp.dir/codegen
 
 # clean rule for target.

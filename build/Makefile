@@ -137,29 +137,101 @@ test_prep/all: cmake_check_build_system
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_prep/all
 .PHONY : test_prep/all
 
-main.o: main.cpp.o
-.PHONY : main.o
+src/filters.o: src/filters.cpp.o
+.PHONY : src/filters.o
 
 # target to build an object file
-main.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/image_processing_in_cpp.dir/build.make CMakeFiles/image_processing_in_cpp.dir/main.cpp.o
-.PHONY : main.cpp.o
+src/filters.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/image_processing_in_cpp.dir/build.make CMakeFiles/image_processing_in_cpp.dir/src/filters.cpp.o
+.PHONY : src/filters.cpp.o
 
-main.i: main.cpp.i
-.PHONY : main.i
+src/filters.i: src/filters.cpp.i
+.PHONY : src/filters.i
 
 # target to preprocess a source file
-main.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/image_processing_in_cpp.dir/build.make CMakeFiles/image_processing_in_cpp.dir/main.cpp.i
-.PHONY : main.cpp.i
+src/filters.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/image_processing_in_cpp.dir/build.make CMakeFiles/image_processing_in_cpp.dir/src/filters.cpp.i
+.PHONY : src/filters.cpp.i
 
-main.s: main.cpp.s
-.PHONY : main.s
+src/filters.s: src/filters.cpp.s
+.PHONY : src/filters.s
 
 # target to generate assembly for a file
-main.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/image_processing_in_cpp.dir/build.make CMakeFiles/image_processing_in_cpp.dir/main.cpp.s
-.PHONY : main.cpp.s
+src/filters.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/image_processing_in_cpp.dir/build.make CMakeFiles/image_processing_in_cpp.dir/src/filters.cpp.s
+.PHONY : src/filters.cpp.s
+
+src/main.o: src/main.cpp.o
+.PHONY : src/main.o
+
+# target to build an object file
+src/main.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/image_processing_in_cpp.dir/build.make CMakeFiles/image_processing_in_cpp.dir/src/main.cpp.o
+.PHONY : src/main.cpp.o
+
+src/main.i: src/main.cpp.i
+.PHONY : src/main.i
+
+# target to preprocess a source file
+src/main.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/image_processing_in_cpp.dir/build.make CMakeFiles/image_processing_in_cpp.dir/src/main.cpp.i
+.PHONY : src/main.cpp.i
+
+src/main.s: src/main.cpp.s
+.PHONY : src/main.s
+
+# target to generate assembly for a file
+src/main.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/image_processing_in_cpp.dir/build.make CMakeFiles/image_processing_in_cpp.dir/src/main.cpp.s
+.PHONY : src/main.cpp.s
+
+src/noise.o: src/noise.cpp.o
+.PHONY : src/noise.o
+
+# target to build an object file
+src/noise.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/image_processing_in_cpp.dir/build.make CMakeFiles/image_processing_in_cpp.dir/src/noise.cpp.o
+.PHONY : src/noise.cpp.o
+
+src/noise.i: src/noise.cpp.i
+.PHONY : src/noise.i
+
+# target to preprocess a source file
+src/noise.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/image_processing_in_cpp.dir/build.make CMakeFiles/image_processing_in_cpp.dir/src/noise.cpp.i
+.PHONY : src/noise.cpp.i
+
+src/noise.s: src/noise.cpp.s
+.PHONY : src/noise.s
+
+# target to generate assembly for a file
+src/noise.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/image_processing_in_cpp.dir/build.make CMakeFiles/image_processing_in_cpp.dir/src/noise.cpp.s
+.PHONY : src/noise.cpp.s
+
+src/statistics.o: src/statistics.cpp.o
+.PHONY : src/statistics.o
+
+# target to build an object file
+src/statistics.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/image_processing_in_cpp.dir/build.make CMakeFiles/image_processing_in_cpp.dir/src/statistics.cpp.o
+.PHONY : src/statistics.cpp.o
+
+src/statistics.i: src/statistics.cpp.i
+.PHONY : src/statistics.i
+
+# target to preprocess a source file
+src/statistics.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/image_processing_in_cpp.dir/build.make CMakeFiles/image_processing_in_cpp.dir/src/statistics.cpp.i
+.PHONY : src/statistics.cpp.i
+
+src/statistics.s: src/statistics.cpp.s
+.PHONY : src/statistics.s
+
+# target to generate assembly for a file
+src/statistics.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/image_processing_in_cpp.dir/build.make CMakeFiles/image_processing_in_cpp.dir/src/statistics.cpp.s
+.PHONY : src/statistics.cpp.s
 
 # Help Target
 help:
@@ -170,9 +242,18 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... image_processing_in_cpp"
-	@echo "... main.o"
-	@echo "... main.i"
-	@echo "... main.s"
+	@echo "... src/filters.o"
+	@echo "... src/filters.i"
+	@echo "... src/filters.s"
+	@echo "... src/main.o"
+	@echo "... src/main.i"
+	@echo "... src/main.s"
+	@echo "... src/noise.o"
+	@echo "... src/noise.i"
+	@echo "... src/noise.s"
+	@echo "... src/statistics.o"
+	@echo "... src/statistics.i"
+	@echo "... src/statistics.s"
 .PHONY : help
 
 
