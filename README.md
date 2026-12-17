@@ -18,6 +18,7 @@
 - linear convolution with a kernel
 - mean filter
 - median filter
+- rank order (ev) filter
 - rank order (er) filter
 - differential rank impulse detection followed by filtering w/ rank order (er) filter 
 
